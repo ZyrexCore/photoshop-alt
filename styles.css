@@ -20,3 +20,14 @@
 .canvas-frame canvas{user-select:none;-webkit-user-select:none}
 .tool:active{transform:scale(.96)}
 .layer-row{transition:background .15s,border .15s}
+
+/* Final interaction polish */
+.tool{user-select:none;-webkit-user-select:none}
+.canvas-stage{scrollbar-color:#343746 #101218;scrollbar-width:thin}
+.canvas-stage::-webkit-scrollbar{width:10px;height:10px}
+.canvas-stage::-webkit-scrollbar-thumb{background:#343746;border:2px solid #101218;border-radius:20px}
+.canvas-stage::-webkit-scrollbar-corner{background:#101218}
+.canvas-frame{background:repeating-conic-gradient(#d7d7d7 0% 25%,#fff 0% 50%) 50%/18px 18px}
+.canvas-frame canvas{background:transparent}
+.layer-row:active{cursor:grabbing}
+.tool:focus-visible,.panel-tab:focus-visible,button:focus-visible{outline:2px solid #a99bff;outline-offset:2px}
