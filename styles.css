@@ -10,3 +10,13 @@
 .canvas-frame canvas{max-width:none;height:auto;display:block}
 @media(max-width:1100px){.contextbar{gap:8px}.context-options{gap:6px}.tool-extra{gap:3px;padding:3px}}
 @media(max-width:850px){.context-options label:first-child{display:none}.tool-extra{max-width:185px;overflow:auto}.tool-extra select{max-width:95px}}
+
+/* Photoshop-like canvas navigation and transform controls */
+.canvas-stage{display:block;overflow:auto;padding:42px;overscroll-behavior:contain}
+.canvas-frame{margin:auto;transform:none!important;transition:width .12s ease,height .12s ease;box-shadow:0 18px 55px #0009,0 0 0 1px #ffffff28}
+.canvas-frame canvas{width:100%;height:100%;max-width:none;touch-action:none;cursor:default}
+.canvas-stage.space-pan,.canvas-stage.space-pan canvas{cursor:grab}
+.canvas-stage.space-pan:active,.canvas-stage.space-pan:active canvas{cursor:grabbing}
+.canvas-frame canvas{user-select:none;-webkit-user-select:none}
+.tool:active{transform:scale(.96)}
+.layer-row{transition:background .15s,border .15s}
