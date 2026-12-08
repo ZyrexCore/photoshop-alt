@@ -20,3 +20,9 @@ Open `index.html` in a modern browser, or use VS Code Live Server. No build step
 
 ## Current limitations
 This is an early editor, not a Photoshop replacement yet. PSD import/export, masks, blend modes, advanced selections, shape tools, persistent editable project files and a complete non-destructive adjustment stack are not implemented.
+
+## AI background removal
+
+ZYREX STUDIO uses [@imgly/background-removal](https://www.npmjs.com/package/@imgly/background-removal) for local, in-browser AI background removal. The image itself is processed in the browser; model and runtime assets are downloaded from IMG.LY on first use and cached by the browser.
+
+The library is licensed under **AGPL-3.0**. Review its license and obligations before distributing or operating this project as a network service. The original image is retained as a hidden layer and the transparent result is added as a separate layer.
