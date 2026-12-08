@@ -1,60 +1,15 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#111318"><title>ZYREX STUDIO</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-<header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">Z</span><span>ZYREX <b>STUDIO</b><small>IMAGE EDITOR</small></span></a>
-  <div class="menu"><button data-menu="File">File</button><button data-menu="Edit">Edit</button><button data-menu="Image">Image</button><button data-menu="View">View</button></div>
-  <div class="top-actions"><span id="docName">Untitled project</span><button class="btn subtle" id="undoBtn" title="Undo (Ctrl+Z)">↶</button><button class="btn subtle" id="redoBtn" title="Redo (Ctrl+Y)">↷</button><button class="btn primary" id="exportBtn">Export <span>↗</span></button></div>
-</header>
-<main class="workspace">
-  <aside class="toolrail">
-    <button class="tool active" data-tool="select" title="Move / Select (V)">↖<small>V</small></button>
-    <button class="tool" data-tool="brush" title="Brush (B)">✎<small>B</small></button>
-    <button class="tool" data-tool="eraser" title="Eraser (E)">◩<small>E</small></button>
-    <button class="tool" data-tool="text" title="Text (T)">T<small>T</small></button>
-    <button class="tool" data-tool="crop" title="Crop (C)">▣<small>C</small></button>
-    <div class="rail-divider"></div>
-    <button class="tool" id="addImageBtn" title="Add image">▧<small>IMG</small></button>
-    <button class="tool" id="addTextBtn" title="Add text">＋T</button>
-    <input type="file" id="fileInput" accept="image/*" multiple hidden>
-    <div class="swatches"><input type="color" id="color" value="#f5f5f5" title="Foreground color"><span></span><input type="color" id="bgColor" value="#17191f" title="Background color"></div>
-  </aside>
-  <section class="editor">
-    <div class="optionsbar">
-      <div class="tool-context" id="toolContext">Move tool <span>·</span> Select and reposition layers</div>
-      <div class="option-controls"><label>Size <input id="brushSize" type="number" min="1" max="200" value="18"></label><label>Opacity <input id="opacity" type="range" min="1" max="100" value="100"></label><button id="fitBtn" class="btn subtle">Fit canvas</button></div>
-    </div>
-    <div class="canvas-area" id="canvasArea">
-      <div class="welcome" id="welcome">
-        <div class="welcome-icon">✳</div><h1>Your canvas. Your rules.</h1><p>Start with an image or create something from scratch.</p>
-        <button class="btn primary big" id="openImageBtn">＋ Open an image</button>
-        <span class="hint">or drag an image anywhere onto the workspace</span>
-      </div>
-      <div class="canvas-wrap" id="canvasWrap" hidden><canvas id="artboard" width="1200" height="800"></canvas></div>
-    </div>
-    <footer class="statusbar"><span id="statusText">Ready · No document open</span><span><button id="zoomOut">−</button><b id="zoomLabel">100%</b><button id="zoomIn">＋</button></span></footer>
-  </section>
-  <aside class="inspector">
-    <div class="panel-tabs"><button class="tab active" data-tab="layers">Layers</button><button class="tab" data-tab="properties">Properties</button></div>
-    <section class="panel-content" id="layersPanel">
-      <div class="panel-heading"><b>Layers</b><div><button class="icon-btn" id="newTextLayer" title="New text layer">T＋</button><button class="icon-btn" id="newLayer" title="New empty layer">＋</button><button class="icon-btn" id="deleteLayer" title="Delete selected layer">⌫</button></div></div>
-      <div id="layerList" class="layer-list"><div class="empty-layers">Your layers will appear here.</div></div>
-      <div class="panel-foot">Drag layers to reorder · Click to select</div>
-    </section>
-    <section class="panel-content" id="propertiesPanel" hidden>
-      <div class="panel-heading"><b>Properties</b></div>
-      <div id="propertiesContent" class="properties"><p class="muted">Select a layer to edit its properties.</p></div>
-      <div class="property-group"><b>Quick adjustments</b><label>Brightness <input id="brightness" type="range" min="0" max="200" value="100"></label><label>Contrast <input id="contrast" type="range" min="0" max="200" value="100"></label><label>Saturation <input id="saturation" type="range" min="0" max="200" value="100"></label><button class="btn subtle full" id="resetFilters">Reset adjustments</button></div>
-    </section>
-  </aside>
-</main>
-<div class="toast" id="toast"></div>
-<script src="app.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0c10"><title>ZYREX STUDIO</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body><div class="app-shell">
+<header class="topbar"><a class="brand" href="#"><span class="brand-symbol">Z<span>✳</span></span><span class="brand-copy">ZYREX <b>STUDIO</b><small>CREATIVE WORKSPACE</small></span></a>
+<nav class="menubar"><button>File</button><button>Edit</button><button>Image</button><button>Layer</button><button>View</button></nav>
+<div class="top-center"><span class="live-dot"></span><span id="docName">Untitled canvas</span><span class="saved-label">LOCAL SESSION</span></div>
+<div class="top-actions"><button class="square-btn" id="undoBtn" title="Undo · Ctrl Z">↶</button><button class="square-btn" id="redoBtn" title="Redo · Ctrl Shift Z">↷</button><button class="export-btn" id="exportBtn">Export <span>↗</span></button></div></header>
+<div class="subbar"><div class="crumb"><span>WORKSPACE</span><i>/</i><b>EDITOR</b></div><div class="sub-actions"><span id="statusText">No document open</span><button id="fitBtn">Fit canvas</button></div></div>
+<main class="workspace"><aside class="tool-dock"><div class="dock-group"><button class="tool active" data-tool="select" title="Move (V)"><i data-lucide="mouse-pointer-2"></i><kbd>V</kbd></button><button class="tool" data-tool="brush" title="Brush (B)"><i data-lucide="brush"></i><kbd>B</kbd></button><button class="tool" data-tool="eraser" title="Eraser (E)"><i data-lucide="eraser"></i><kbd>E</kbd></button><button class="tool" data-tool="text" title="Text (T)"><i data-lucide="type"></i><kbd>T</kbd></button><button class="tool" data-tool="crop" title="Crop (C)"><i data-lucide="crop"></i><kbd>C</kbd></button><button class="tool" data-tool="hand" title="Hand (H)"><i data-lucide="hand"></i><kbd>H</kbd></button></div><div class="dock-sep"></div><button class="tool" id="addImageBtn" title="Import image"><i data-lucide="image-plus"></i></button><button class="tool" id="addTextBtn" title="Add text"><i data-lucide="text-cursor-input"></i></button><input type="file" id="fileInput" accept="image/*" multiple hidden><div class="color-stack"><input type="color" id="color" value="#f4f1ff" title="Brush color"><span></span><input type="color" id="bgColor" value="#171923" title="Background color"></div></aside>
+<section class="editor"><div class="contextbar"><div class="context-title"><span class="context-icon" id="contextIcon">↖</span><b id="toolName">Move tool</b><span id="toolDescription">Select and position layers</span></div><div class="context-options"><label>SIZE <input id="brushSize" type="number" min="1" max="300" value="24"></label><label>OPACITY <input id="opacity" type="range" min="1" max="100" value="100"></label><span class="divider-v"></span><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">＋</button></div></div>
+<div class="canvas-stage" id="canvasArea"><div class="empty-state" id="welcome"><div class="empty-orbit"><div class="orbit-ring"></div><div class="orbit-core">✳</div></div><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Make something<br><em>remarkable.</em></h1><p>Drop an image here or start with a blank canvas.</p><div class="empty-actions"><button class="export-btn" id="openImageBtn"><span>＋</span> Import image</button><button class="ghost-btn" id="blankCanvasBtn">Create blank canvas</button></div><div class="drop-note"><i data-lucide="file-image"></i> PNG · JPG · WEBP <span>UP TO 30 MB</span></div></div><div class="canvas-frame" id="canvasFrame" hidden><canvas id="artboard" width="1200" height="800"></canvas></div></div>
+<footer class="editor-footer"><span><span class="footer-dot"></span><span id="footerStatus">Ready</span></span><span id="dimensions">1200 × 800 px</span><span class="footer-right">ZYREX STUDIO <b>01</b></span></footer></section>
+<aside class="right-panel"><div class="panel-head"><div class="panel-tabs"><button class="panel-tab active" data-tab="layers">Layers <span id="layerCount">0</span></button><button class="panel-tab" data-tab="properties">Properties</button></div><button class="panel-more" title="Panel options">···</button></div><section id="layersPanel" class="panel-view"><div class="panel-toolbar"><span>LAYER STACK</span><div><button id="newLayer" title="New paint layer"><i data-lucide="plus"></i></button><button id="newTextLayer" title="New text layer"><i data-lucide="type"></i></button><button id="deleteLayer" title="Delete layer"><i data-lucide="trash-2"></i></button></div></div><div id="layerList" class="layer-list"><div class="layer-empty"><i data-lucide="layers-3"></i><b>No layers yet</b><span>Import an image or create a layer to begin.</span></div></div><div class="panel-bottom"><span>DRAG TO REORDER</span><span>⌘ Z <i>UNDO</i></span></div></section>
+<section id="propertiesPanel" class="panel-view" hidden><div class="panel-toolbar"><span>SELECTED OBJECT</span><span id="selectedType">—</span></div><div id="propertiesContent" class="properties-empty"><i data-lucide="sliders-horizontal"></i><p>Select a layer to inspect its properties.</p></div><div class="adjustments"><div class="adjust-title">IMAGE ADJUSTMENTS <button id="resetFilters">RESET</button></div><label>Brightness <output id="brightnessVal">100%</output><input id="brightness" type="range" min="0" max="200" value="100"></label><label>Contrast <output id="contrastVal">100%</output><input id="contrast" type="range" min="0" max="200" value="100"></label><label>Saturation <output id="saturationVal">100%</output><input id="saturation" type="range" min="0" max="200" value="100"></label></div></section></aside></main></div>
+<div class="toast" id="toast"></div><script src="https://unpkg.com/lucide@latest"></script><script src="app.js"></script></body></html>
